@@ -22,6 +22,32 @@ func Test_gatewayapisdk_CancerTypeFilterAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test CancerTypeFilterAPIService CreateCancerTypeFilter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.CancerTypeFilterAPI.CreateCancerTypeFilter(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CancerTypeFilterAPIService DeleteCancerTypeFilter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var filterId string
+
+		resp, httpRes, err := apiClient.CancerTypeFilterAPI.DeleteCancerTypeFilter(context.Background(), filterId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test CancerTypeFilterAPIService GetCancerTypeFilter", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -41,6 +67,20 @@ func Test_gatewayapisdk_CancerTypeFilterAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.CancerTypeFilterAPI.GetCancerTypeFilters(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CancerTypeFilterAPIService UpdateCancerTypeFilter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var filterId string
+
+		resp, httpRes, err := apiClient.CancerTypeFilterAPI.UpdateCancerTypeFilter(context.Background(), filterId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

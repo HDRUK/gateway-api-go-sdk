@@ -34,6 +34,20 @@ func Test_gatewayapisdk_ProjectGrantAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ProjectGrantAPIService DeleteProjectGrant", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id int32
+
+		resp, httpRes, err := apiClient.ProjectGrantAPI.DeleteProjectGrant(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ProjectGrantAPIService FetchAllProjectGrants", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -53,6 +67,20 @@ func Test_gatewayapisdk_ProjectGrantAPIService(t *testing.T) {
 		var id int32
 
 		resp, httpRes, err := apiClient.ProjectGrantAPI.FetchProjectGrant(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProjectGrantAPIService UpdateProjectGrant", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id int32
+
+		resp, httpRes, err := apiClient.ProjectGrantAPI.UpdateProjectGrant(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

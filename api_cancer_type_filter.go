@@ -23,6 +23,219 @@ import (
 // CancerTypeFilterAPIService CancerTypeFilterAPI service
 type CancerTypeFilterAPIService service
 
+type ApiCreateCancerTypeFilterRequest struct {
+	ctx context.Context
+	ApiService *CancerTypeFilterAPIService
+	createCancerTypeFilterRequest *CreateCancerTypeFilterRequest
+}
+
+func (r ApiCreateCancerTypeFilterRequest) CreateCancerTypeFilterRequest(createCancerTypeFilterRequest CreateCancerTypeFilterRequest) ApiCreateCancerTypeFilterRequest {
+	r.createCancerTypeFilterRequest = &createCancerTypeFilterRequest
+	return r
+}
+
+func (r ApiCreateCancerTypeFilterRequest) Execute() (*CreateCancerTypeFilter201Response, *http.Response, error) {
+	return r.ApiService.CreateCancerTypeFilterExecute(r)
+}
+
+/*
+CreateCancerTypeFilter Create a cancer type filter
+
+Creates a cancer type filter. The level is derived from the parent.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCreateCancerTypeFilterRequest
+*/
+func (a *CancerTypeFilterAPIService) CreateCancerTypeFilter(ctx context.Context) ApiCreateCancerTypeFilterRequest {
+	return ApiCreateCancerTypeFilterRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return CreateCancerTypeFilter201Response
+func (a *CancerTypeFilterAPIService) CreateCancerTypeFilterExecute(r ApiCreateCancerTypeFilterRequest) (*CreateCancerTypeFilter201Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateCancerTypeFilter201Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CancerTypeFilterAPIService.CreateCancerTypeFilter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v1/cancer_type_filters"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createCancerTypeFilterRequest == nil {
+		return localVarReturnValue, nil, reportError("createCancerTypeFilterRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createCancerTypeFilterRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeleteCancerTypeFilterRequest struct {
+	ctx context.Context
+	ApiService *CancerTypeFilterAPIService
+	filterId string
+}
+
+func (r ApiDeleteCancerTypeFilterRequest) Execute() (*DeleteApplications200Response, *http.Response, error) {
+	return r.ApiService.DeleteCancerTypeFilterExecute(r)
+}
+
+/*
+DeleteCancerTypeFilter Delete a cancer type filter
+
+Deletes the filter and all of its descendants.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param filterId
+ @return ApiDeleteCancerTypeFilterRequest
+*/
+func (a *CancerTypeFilterAPIService) DeleteCancerTypeFilter(ctx context.Context, filterId string) ApiDeleteCancerTypeFilterRequest {
+	return ApiDeleteCancerTypeFilterRequest{
+		ApiService: a,
+		ctx: ctx,
+		filterId: filterId,
+	}
+}
+
+// Execute executes the request
+//  @return DeleteApplications200Response
+func (a *CancerTypeFilterAPIService) DeleteCancerTypeFilterExecute(r ApiDeleteCancerTypeFilterRequest) (*DeleteApplications200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DeleteApplications200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CancerTypeFilterAPIService.DeleteCancerTypeFilter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v1/cancer_type_filters/{filter_id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"filter_id"+"}", url.PathEscape(parameterValueToString(r.filterId, "filterId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetCancerTypeFilterRequest struct {
 	ctx context.Context
 	ApiService *CancerTypeFilterAPIService
@@ -65,7 +278,7 @@ func (a *CancerTypeFilterAPIService) GetCancerTypeFilterExecute(r ApiGetCancerTy
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v1/cancer-type-filters/{filter_id}"
+	localVarPath := localBasePath + "/api/v1/cancer_type_filters/{filter_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"filter_id"+"}", url.PathEscape(parameterValueToString(r.filterId, "filterId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -189,7 +402,7 @@ func (a *CancerTypeFilterAPIService) GetCancerTypeFiltersExecute(r ApiGetCancerT
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v1/cancer-type-filters"
+	localVarPath := localBasePath + "/api/v1/cancer_type_filters"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -218,6 +431,120 @@ func (a *CancerTypeFilterAPIService) GetCancerTypeFiltersExecute(r ApiGetCancerT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateCancerTypeFilterRequest struct {
+	ctx context.Context
+	ApiService *CancerTypeFilterAPIService
+	filterId string
+	updateCancerTypeFilterRequest *UpdateCancerTypeFilterRequest
+}
+
+func (r ApiUpdateCancerTypeFilterRequest) UpdateCancerTypeFilterRequest(updateCancerTypeFilterRequest UpdateCancerTypeFilterRequest) ApiUpdateCancerTypeFilterRequest {
+	r.updateCancerTypeFilterRequest = &updateCancerTypeFilterRequest
+	return r
+}
+
+func (r ApiUpdateCancerTypeFilterRequest) Execute() (*CreateCancerTypeFilter201Response, *http.Response, error) {
+	return r.ApiService.UpdateCancerTypeFilterExecute(r)
+}
+
+/*
+UpdateCancerTypeFilter Replace a cancer type filter
+
+Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param filterId
+ @return ApiUpdateCancerTypeFilterRequest
+*/
+func (a *CancerTypeFilterAPIService) UpdateCancerTypeFilter(ctx context.Context, filterId string) ApiUpdateCancerTypeFilterRequest {
+	return ApiUpdateCancerTypeFilterRequest{
+		ApiService: a,
+		ctx: ctx,
+		filterId: filterId,
+	}
+}
+
+// Execute executes the request
+//  @return CreateCancerTypeFilter201Response
+func (a *CancerTypeFilterAPIService) UpdateCancerTypeFilterExecute(r ApiUpdateCancerTypeFilterRequest) (*CreateCancerTypeFilter201Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateCancerTypeFilter201Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CancerTypeFilterAPIService.UpdateCancerTypeFilter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v1/cancer_type_filters/{filter_id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"filter_id"+"}", url.PathEscape(parameterValueToString(r.filterId, "filterId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.updateCancerTypeFilterRequest == nil {
+		return localVarReturnValue, nil, reportError("updateCancerTypeFilterRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateCancerTypeFilterRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

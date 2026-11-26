@@ -14,34 +14,34 @@ import (
 	"encoding/json"
 )
 
-// checks if the CreateWidget201Response type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &CreateWidget201Response{}
+// checks if the CreateCancerTypeFilter201Response type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &CreateCancerTypeFilter201Response{}
 
-// CreateWidget201Response struct for CreateWidget201Response
-type CreateWidget201Response struct {
+// CreateCancerTypeFilter201Response struct for CreateCancerTypeFilter201Response
+type CreateCancerTypeFilter201Response struct {
 	Message *string `json:"message,omitempty"`
 	Data map[string]interface{} `json:"data,omitempty"`
 }
 
-// NewCreateWidget201Response instantiates a new CreateWidget201Response object
+// NewCreateCancerTypeFilter201Response instantiates a new CreateCancerTypeFilter201Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWidget201Response() *CreateWidget201Response {
-	this := CreateWidget201Response{}
+func NewCreateCancerTypeFilter201Response() *CreateCancerTypeFilter201Response {
+	this := CreateCancerTypeFilter201Response{}
 	return &this
 }
 
-// NewCreateWidget201ResponseWithDefaults instantiates a new CreateWidget201Response object
+// NewCreateCancerTypeFilter201ResponseWithDefaults instantiates a new CreateCancerTypeFilter201Response object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateWidget201ResponseWithDefaults() *CreateWidget201Response {
-	this := CreateWidget201Response{}
+func NewCreateCancerTypeFilter201ResponseWithDefaults() *CreateCancerTypeFilter201Response {
+	this := CreateCancerTypeFilter201Response{}
 	return &this
 }
 
 // GetMessage returns the Message field value if set, zero value otherwise.
-func (o *CreateWidget201Response) GetMessage() string {
+func (o *CreateCancerTypeFilter201Response) GetMessage() string {
 	if o == nil || IsNil(o.Message) {
 		var ret string
 		return ret
@@ -51,7 +51,7 @@ func (o *CreateWidget201Response) GetMessage() string {
 
 // GetMessageOk returns a tuple with the Message field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateWidget201Response) GetMessageOk() (*string, bool) {
+func (o *CreateCancerTypeFilter201Response) GetMessageOk() (*string, bool) {
 	if o == nil || IsNil(o.Message) {
 		return nil, false
 	}
@@ -59,7 +59,7 @@ func (o *CreateWidget201Response) GetMessageOk() (*string, bool) {
 }
 
 // HasMessage returns a boolean if a field has been set.
-func (o *CreateWidget201Response) HasMessage() bool {
+func (o *CreateCancerTypeFilter201Response) HasMessage() bool {
 	if o != nil && !IsNil(o.Message) {
 		return true
 	}
@@ -68,12 +68,12 @@ func (o *CreateWidget201Response) HasMessage() bool {
 }
 
 // SetMessage gets a reference to the given string and assigns it to the Message field.
-func (o *CreateWidget201Response) SetMessage(v string) {
+func (o *CreateCancerTypeFilter201Response) SetMessage(v string) {
 	o.Message = &v
 }
 
 // GetData returns the Data field value if set, zero value otherwise.
-func (o *CreateWidget201Response) GetData() map[string]interface{} {
+func (o *CreateCancerTypeFilter201Response) GetData() map[string]interface{} {
 	if o == nil || IsNil(o.Data) {
 		var ret map[string]interface{}
 		return ret
@@ -83,7 +83,7 @@ func (o *CreateWidget201Response) GetData() map[string]interface{} {
 
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateWidget201Response) GetDataOk() (map[string]interface{}, bool) {
+func (o *CreateCancerTypeFilter201Response) GetDataOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
 		return map[string]interface{}{}, false
 	}
@@ -91,7 +91,7 @@ func (o *CreateWidget201Response) GetDataOk() (map[string]interface{}, bool) {
 }
 
 // HasData returns a boolean if a field has been set.
-func (o *CreateWidget201Response) HasData() bool {
+func (o *CreateCancerTypeFilter201Response) HasData() bool {
 	if o != nil && !IsNil(o.Data) {
 		return true
 	}
@@ -100,11 +100,11 @@ func (o *CreateWidget201Response) HasData() bool {
 }
 
 // SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *CreateWidget201Response) SetData(v map[string]interface{}) {
+func (o *CreateCancerTypeFilter201Response) SetData(v map[string]interface{}) {
 	o.Data = v
 }
 
-func (o CreateWidget201Response) MarshalJSON() ([]byte, error) {
+func (o CreateCancerTypeFilter201Response) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -112,7 +112,7 @@ func (o CreateWidget201Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o CreateWidget201Response) ToMap() (map[string]interface{}, error) {
+func (o CreateCancerTypeFilter201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
@@ -123,38 +123,38 @@ func (o CreateWidget201Response) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-type NullableCreateWidget201Response struct {
-	value *CreateWidget201Response
+type NullableCreateCancerTypeFilter201Response struct {
+	value *CreateCancerTypeFilter201Response
 	isSet bool
 }
 
-func (v NullableCreateWidget201Response) Get() *CreateWidget201Response {
+func (v NullableCreateCancerTypeFilter201Response) Get() *CreateCancerTypeFilter201Response {
 	return v.value
 }
 
-func (v *NullableCreateWidget201Response) Set(val *CreateWidget201Response) {
+func (v *NullableCreateCancerTypeFilter201Response) Set(val *CreateCancerTypeFilter201Response) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateWidget201Response) IsSet() bool {
+func (v NullableCreateCancerTypeFilter201Response) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateWidget201Response) Unset() {
+func (v *NullableCreateCancerTypeFilter201Response) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateWidget201Response(val *CreateWidget201Response) *NullableCreateWidget201Response {
-	return &NullableCreateWidget201Response{value: val, isSet: true}
+func NewNullableCreateCancerTypeFilter201Response(val *CreateCancerTypeFilter201Response) *NullableCreateCancerTypeFilter201Response {
+	return &NullableCreateCancerTypeFilter201Response{value: val, isSet: true}
 }
 
-func (v NullableCreateWidget201Response) MarshalJSON() ([]byte, error) {
+func (v NullableCreateCancerTypeFilter201Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateWidget201Response) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateCancerTypeFilter201Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

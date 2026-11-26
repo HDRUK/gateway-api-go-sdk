@@ -35,7 +35,7 @@ func (r ApiCreateWidgetRequest) CreateWidgetRequest(createWidgetRequest CreateWi
 	return r
 }
 
-func (r ApiCreateWidgetRequest) Execute() (*CreateWidget201Response, *http.Response, error) {
+func (r ApiCreateWidgetRequest) Execute() (*CreateCancerTypeFilter201Response, *http.Response, error) {
 	return r.ApiService.CreateWidgetExecute(r)
 }
 
@@ -57,13 +57,13 @@ func (a *WidgetsAPIService) CreateWidget(ctx context.Context, teamId int32) ApiC
 }
 
 // Execute executes the request
-//  @return CreateWidget201Response
-func (a *WidgetsAPIService) CreateWidgetExecute(r ApiCreateWidgetRequest) (*CreateWidget201Response, *http.Response, error) {
+//  @return CreateCancerTypeFilter201Response
+func (a *WidgetsAPIService) CreateWidgetExecute(r ApiCreateWidgetRequest) (*CreateCancerTypeFilter201Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateWidget201Response
+		localVarReturnValue  *CreateCancerTypeFilter201Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WidgetsAPIService.CreateWidget")

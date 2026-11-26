@@ -5,8 +5,10 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateProjectGrant**](ProjectGrantAPI.md#CreateProjectGrant) | **Post** /api/v1/project_grants | ProjectGrantController@store
+[**DeleteProjectGrant**](ProjectGrantAPI.md#DeleteProjectGrant) | **Delete** /api/v1/project_grants/{id} | ProjectGrantController@destroy
 [**FetchAllProjectGrants**](ProjectGrantAPI.md#FetchAllProjectGrants) | **Get** /api/v1/project_grants | ProjectGrantController@index
 [**FetchProjectGrant**](ProjectGrantAPI.md#FetchProjectGrant) | **Get** /api/v1/project_grants/{id} | ProjectGrantController@show
+[**UpdateProjectGrant**](ProjectGrantAPI.md#UpdateProjectGrant) | **Put** /api/v1/project_grants/{id} | ProjectGrantController@update
 
 
 
@@ -56,6 +58,76 @@ Other parameters are passed through a pointer to a apiCreateProjectGrantRequest 
 ### Return type
 
 [**CreateProjectGrant201Response**](CreateProjectGrant201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteProjectGrant
+
+> DeleteApplications200Response DeleteProjectGrant(ctx, id).Execute()
+
+ProjectGrantController@destroy
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/HDRUK/gateway-api-go-sdk"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectGrantAPI.DeleteProjectGrant(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectGrantAPI.DeleteProjectGrant``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteProjectGrant`: DeleteApplications200Response
+	fmt.Fprintf(os.Stdout, "Response from `ProjectGrantAPI.DeleteProjectGrant`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteProjectGrantRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**DeleteApplications200Response**](DeleteApplications200Response.md)
 
 ### Authorization
 
@@ -208,6 +280,76 @@ Name | Type | Description  | Notes
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateProjectGrant
+
+> CreateCancerTypeFilter201Response UpdateProjectGrant(ctx, id).Execute()
+
+ProjectGrantController@update
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/HDRUK/gateway-api-go-sdk"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectGrantAPI.UpdateProjectGrant(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectGrantAPI.UpdateProjectGrant``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateProjectGrant`: CreateCancerTypeFilter201Response
+	fmt.Fprintf(os.Stdout, "Response from `ProjectGrantAPI.UpdateProjectGrant`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateProjectGrantRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**CreateCancerTypeFilter201Response**](CreateCancerTypeFilter201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 

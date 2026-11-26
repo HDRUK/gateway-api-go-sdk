@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 ## CreateWidget
 
-> CreateWidget201Response CreateWidget(ctx, teamId).CreateWidgetRequest(createWidgetRequest).Execute()
+> CreateCancerTypeFilter201Response CreateWidget(ctx, teamId).CreateWidgetRequest(createWidgetRequest).Execute()
 
 Create a new widget
 
@@ -47,7 +47,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.CreateWidget``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateWidget`: CreateWidget201Response
+	// response from `CreateWidget`: CreateCancerTypeFilter201Response
 	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.CreateWidget`: %v\n", resp)
 }
 ```
@@ -72,7 +72,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateWidget201Response**](CreateWidget201Response.md)
+[**CreateCancerTypeFilter201Response**](CreateCancerTypeFilter201Response.md)
 
 ### Authorization
 
