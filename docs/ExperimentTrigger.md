@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **On** | Pointer to **string** |  | [optional] 
 **DelaySeconds** | Pointer to **int32** |  | [optional] 
+**Event** | Pointer to **string** | App event that opens the prompt when on is event | [optional] 
+**Target** | Pointer to **string** | Only this target of the event, or any when empty | [optional] 
 **Frequency** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -76,6 +78,56 @@ SetDelaySeconds sets DelaySeconds field to given value.
 `func (o *ExperimentTrigger) HasDelaySeconds() bool`
 
 HasDelaySeconds returns a boolean if a field has been set.
+
+### GetEvent
+
+`func (o *ExperimentTrigger) GetEvent() string`
+
+GetEvent returns the Event field if non-nil, zero value otherwise.
+
+### GetEventOk
+
+`func (o *ExperimentTrigger) GetEventOk() (*string, bool)`
+
+GetEventOk returns a tuple with the Event field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEvent
+
+`func (o *ExperimentTrigger) SetEvent(v string)`
+
+SetEvent sets Event field to given value.
+
+### HasEvent
+
+`func (o *ExperimentTrigger) HasEvent() bool`
+
+HasEvent returns a boolean if a field has been set.
+
+### GetTarget
+
+`func (o *ExperimentTrigger) GetTarget() string`
+
+GetTarget returns the Target field if non-nil, zero value otherwise.
+
+### GetTargetOk
+
+`func (o *ExperimentTrigger) GetTargetOk() (*string, bool)`
+
+GetTargetOk returns a tuple with the Target field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTarget
+
+`func (o *ExperimentTrigger) SetTarget(v string)`
+
+SetTarget sets Target field to given value.
+
+### HasTarget
+
+`func (o *ExperimentTrigger) HasTarget() bool`
+
+HasTarget returns a boolean if a field has been set.
 
 ### GetFrequency
 

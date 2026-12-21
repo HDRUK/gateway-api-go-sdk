@@ -21,6 +21,10 @@ var _ MappedNullable = &ExperimentTrigger{}
 type ExperimentTrigger struct {
 	On *string `json:"on,omitempty"`
 	DelaySeconds *int32 `json:"delaySeconds,omitempty"`
+	// App event that opens the prompt when on is event
+	Event *string `json:"event,omitempty"`
+	// Only this target of the event, or any when empty
+	Target *string `json:"target,omitempty"`
 	Frequency *string `json:"frequency,omitempty"`
 }
 
@@ -105,6 +109,70 @@ func (o *ExperimentTrigger) SetDelaySeconds(v int32) {
 	o.DelaySeconds = &v
 }
 
+// GetEvent returns the Event field value if set, zero value otherwise.
+func (o *ExperimentTrigger) GetEvent() string {
+	if o == nil || IsNil(o.Event) {
+		var ret string
+		return ret
+	}
+	return *o.Event
+}
+
+// GetEventOk returns a tuple with the Event field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentTrigger) GetEventOk() (*string, bool) {
+	if o == nil || IsNil(o.Event) {
+		return nil, false
+	}
+	return o.Event, true
+}
+
+// HasEvent returns a boolean if a field has been set.
+func (o *ExperimentTrigger) HasEvent() bool {
+	if o != nil && !IsNil(o.Event) {
+		return true
+	}
+
+	return false
+}
+
+// SetEvent gets a reference to the given string and assigns it to the Event field.
+func (o *ExperimentTrigger) SetEvent(v string) {
+	o.Event = &v
+}
+
+// GetTarget returns the Target field value if set, zero value otherwise.
+func (o *ExperimentTrigger) GetTarget() string {
+	if o == nil || IsNil(o.Target) {
+		var ret string
+		return ret
+	}
+	return *o.Target
+}
+
+// GetTargetOk returns a tuple with the Target field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentTrigger) GetTargetOk() (*string, bool) {
+	if o == nil || IsNil(o.Target) {
+		return nil, false
+	}
+	return o.Target, true
+}
+
+// HasTarget returns a boolean if a field has been set.
+func (o *ExperimentTrigger) HasTarget() bool {
+	if o != nil && !IsNil(o.Target) {
+		return true
+	}
+
+	return false
+}
+
+// SetTarget gets a reference to the given string and assigns it to the Target field.
+func (o *ExperimentTrigger) SetTarget(v string) {
+	o.Target = &v
+}
+
 // GetFrequency returns the Frequency field value if set, zero value otherwise.
 func (o *ExperimentTrigger) GetFrequency() string {
 	if o == nil || IsNil(o.Frequency) {
@@ -152,6 +220,12 @@ func (o ExperimentTrigger) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DelaySeconds) {
 		toSerialize["delaySeconds"] = o.DelaySeconds
+	}
+	if !IsNil(o.Event) {
+		toSerialize["event"] = o.Event
+	}
+	if !IsNil(o.Target) {
+		toSerialize["target"] = o.Target
 	}
 	if !IsNil(o.Frequency) {
 		toSerialize["frequency"] = o.Frequency

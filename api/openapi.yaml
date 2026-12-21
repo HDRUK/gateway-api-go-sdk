@@ -18884,11 +18884,22 @@ components:
           - load
           - delay
           - exitIntent
+          - event
           example: load
           type: string
         delaySeconds:
           example: 10
           type: integer
+        event:
+          description: App event that opens the prompt when on is event
+          example: section.enter
+          maxLength: 100
+          type: string
+        target:
+          description: "Only this target of the event, or any when empty"
+          example: coverage
+          maxLength: 255
+          type: string
         frequency:
           enum:
           - once
